@@ -1,0 +1,4 @@
+/* Login do painel e estados de conexão com o Supabase */
+[hidden]{display:none!important}
+.admin-login-panel{max-width:520px;margin:28px auto;padding:30px}.admin-login-panel h1{margin:8px 0;color:var(--navy-deep);font:800 clamp(30px,4vw,40px)/1.15 var(--display);letter-spacing:-1.5px}.admin-login-panel h1 span{color:var(--coral)}.admin-login-panel>p{margin:0 0 22px;color:#71818d;font-size:12px;line-height:1.7}.admin-login-panel form{max-width:380px}.admin-login-panel .button{border:0;cursor:pointer}.admin-login-panel .button:disabled{opacity:.65;cursor:wait}.admin-intro-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.admin-intro-actions .button{border:0;cursor:pointer}.product-empty.is-error .product-empty-icon{background:#fff0ed;color:#b55449}.admin-message.is-error{color:#b04c3f}
+@media(max-width:650px){.admin-login-panel{margin:10px auto;padding:22px 17px}.admin-intro-actions{width:100%}}
