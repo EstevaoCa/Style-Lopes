@@ -1,0 +1,112 @@
+.hero {
+  padding-top: 0;
+  background: #102b4e;
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0 0 92px;
+  overflow: hidden;
+}
+
+.hero-background::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgb(8 24 39 / 86%), rgb(8 24 39 / 60%) 55%, rgb(8 24 39 / 32%));
+}
+
+.hero-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-height: 500px;
+  align-items: center;
+  padding-top: 68px;
+  padding-bottom: 68px;
+}
+
+.hero-copy {
+  max-width: 620px;
+}
+
+.hero .eyebrow {
+  color: #b9ddcf;
+}
+
+.hero h1 {
+  color: #fff;
+}
+
+.hero-copy > p,
+.hero-proof p {
+  color: #e2eaf0;
+}
+
+.hero-proof p strong {
+  color: #fff;
+}
+
+.hero-actions .button {
+  background: #fff;
+  color: var(--navy);
+}
+
+.hero-actions .button:hover {
+  background: #e8f4f0;
+  color: var(--navy);
+}
+
+.hero-actions .text-link {
+  color: #fff;
+}
+
+.hero-actions .text-link span {
+  color: #a7d7c3;
+}
+
+.services-section .service-card {
+  background: #DFF0E9;
+}
+
+.shop-section {
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(rgb(8 24 39 / 84%), rgb(8 24 39 / 84%)),
+    url("../images/Fundo-Frente.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.shop-section .eyebrow {
+  color: #b9ddcf;
+}
+
+.shop-section .section-heading h2 {
+  color: #fff;
+}
+
+.shop-section .section-heading > p {
+  color: #e2eaf0;
+}
+
+@media (max-width: 650px) {
+  .hero-background {
+    bottom: 120px;
+  }
+
+  .hero-grid {
+    min-height: 440px;
+    padding-top: 55px;
+    padding-bottom: 50px;
+  }
+}
