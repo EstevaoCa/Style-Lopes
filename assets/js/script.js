@@ -50,15 +50,22 @@ if (shopCarousel) {
   };
 
   const loadLocalSlides = async () => {
+    const extensions = ['jpg', 'jpeg', 'png', 'webp'];
+    const findSlideImage = async (number) => {
+      for (const extension of extensions) {
+        const src = `assets/images/slide${number}.${extension}`;
+        const isAvailable = await new Promise((resolve) => {
+          const image = new Image();
+          image.onload = () => resolve(true);
+          image.onerror = () => resolve(false);
+          image.src = src;
+        });
+        if (isAvailable) return { number, src };
+      }
+      return null;
+    };
     const candidates = Array.from({ length: 10 }, (_, index) => {
-      const number = index + 1;
-      const src = `assets/images/slide${number}.jpg`;
-      return new Promise((resolve) => {
-        const image = new Image();
-        image.onload = () => resolve({ number, src });
-        image.onerror = () => resolve(null);
-        image.src = src;
-      });
+      return findSlideImage(index + 1);
     });
     const localSlides = (await Promise.all(candidates)).filter(Boolean);
     if (!localSlides.length) return;
