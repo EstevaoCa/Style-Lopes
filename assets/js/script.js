@@ -27,6 +27,101 @@ if (menuToggle && mainNav) {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
+const shopCarousel = document.querySelector('#shop-banner-carousel');
+if (shopCarousel) {
+  const slideContainer = shopCarousel.querySelector('.shop-banner-slides');
+  const indicatorContainer = shopCarousel.querySelector('.shop-slide-indicators');
+  let slides = [...slideContainer.querySelectorAll('.shop-banner-slide')];
+  let indicators = [...indicatorContainer.querySelectorAll('[data-slide-to]')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeSlide = 0;
+  let slideTimer;
+
+  const showSlide = (index) => {
+    activeSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      const isActive = slideIndex === activeSlide;
+      slide.classList.toggle('is-active', isActive);
+      slide.setAttribute('aria-hidden', String(!isActive));
+      indicators[slideIndex].classList.toggle('is-active', isActive);
+      if (isActive) indicators[slideIndex].setAttribute('aria-current', 'true');
+      else indicators[slideIndex].removeAttribute('aria-current');
+    });
+  };
+
+  const loadLocalSlides = async () => {
+    const candidates = Array.from({ length: 10 }, (_, index) => {
+      const number = index + 1;
+      const src = `assets/images/slide${number}.jpg`;
+      return new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => resolve({ number, src });
+        image.onerror = () => resolve(null);
+        image.src = src;
+      });
+    });
+    const localSlides = (await Promise.all(candidates)).filter(Boolean);
+    if (!localSlides.length) return;
+
+    slideContainer.replaceChildren();
+    indicatorContainer.replaceChildren();
+    localSlides.forEach(({ number, src }, index) => {
+      const slide = document.createElement('figure');
+      slide.className = `shop-banner-slide${index === 0 ? ' is-active' : ''}`;
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', `${index + 1} de ${localSlides.length}`);
+      slide.setAttribute('aria-hidden', String(index !== 0));
+
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = `Eletrodoméstico para venda, foto ${number}`;
+      image.loading = 'lazy';
+      slide.append(image);
+
+      slideContainer.append(slide);
+
+      const indicator = document.createElement('button');
+      indicator.type = 'button';
+      indicator.className = index === 0 ? 'is-active' : '';
+      indicator.dataset.slideTo = String(index);
+      indicator.setAttribute('aria-label', `Mostrar foto ${index + 1}`);
+      if (index === 0) indicator.setAttribute('aria-current', 'true');
+      indicatorContainer.append(indicator);
+    });
+    slides = [...slideContainer.querySelectorAll('.shop-banner-slide')];
+    indicators = [...indicatorContainer.querySelectorAll('[data-slide-to]')];
+    activeSlide = 0;
+    showSlide(activeSlide);
+    startSlideTimer();
+  };
+
+  const stopSlideTimer = () => window.clearInterval(slideTimer);
+  const startSlideTimer = () => {
+    stopSlideTimer();
+    if (reducedMotion.matches || document.hidden || shopCarousel.matches(':hover') || shopCarousel.contains(document.activeElement)) return;
+    slideTimer = window.setInterval(() => showSlide(activeSlide + 1), 5000);
+  };
+
+  shopCarousel.addEventListener('click', (event) => {
+    const stepButton = event.target.closest('[data-slide-step]');
+    const indicator = event.target.closest('[data-slide-to]');
+    if (stepButton) showSlide(activeSlide + Number(stepButton.dataset.slideStep));
+    if (indicator) showSlide(Number(indicator.dataset.slideTo));
+    if (stepButton || indicator) startSlideTimer();
+  });
+  shopCarousel.addEventListener('pointerenter', stopSlideTimer);
+  shopCarousel.addEventListener('pointerleave', startSlideTimer);
+  shopCarousel.addEventListener('focusin', stopSlideTimer);
+  shopCarousel.addEventListener('focusout', (event) => {
+    if (!shopCarousel.contains(event.relatedTarget)) startSlideTimer();
+  });
+  document.addEventListener('visibilitychange', startSlideTimer);
+  reducedMotion.addEventListener('change', startSlideTimer);
+  loadLocalSlides();
+  startSlideTimer();
+}
+
 const productGrid = document.querySelector('#product-grid');
 
 function escapeHTML(value) {
